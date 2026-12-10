@@ -138,12 +138,7 @@ export default function AboutPage() {
                 Ambiti
               </h2>
               <ul className="space-y-0.5 font-sans text-xs sm:text-sm font-medium uppercase tracking-wide text-zinc-200">
-                <li>Film</li>
-                <li>Editing</li>
-                <li>Color</li>
-                <li>3D</li>
-                <li>VFX</li>
-                <li>Fotografia</li>
+                <li>Editing & Color</li>
               </ul>
             </div>
           </motion.section>
