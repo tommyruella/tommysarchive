@@ -1,8 +1,5 @@
-"use client";
-
-import React from "react";
-import { WorkstationShell } from "@/components/workstation/WorkstationShell";
+import { ImmersiveHome } from "@/components/home/ImmersiveHome";
 
 export default function Home() {
-  return <WorkstationShell />;
+  return <ImmersiveHome />;
 }
