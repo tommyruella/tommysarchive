@@ -95,22 +95,22 @@ export function ImmersiveHome() {
       <section className="relative isolate min-h-[100svh] overflow-hidden">
 
 
-        <div className="pointer-events-none absolute inset-x-0 top-[35%] z-[16] flex flex-col items-center leading-[0.69] sm:top-[31%]">
+        <div className="pointer-events-none absolute inset-x-0 top-[39%] z-[16] flex flex-col items-center leading-[0.78] sm:top-[38%]">
           <motion.h1
             initial={reduceMotion ? false : { opacity: 0, y: 70, skewY: 5 }}
             animate={hasEntered ? { opacity: 1, y: 0, skewY: 0 } : {}}
             transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
-            className="whitespace-nowrap text-[21vw] font-black uppercase tracking-[-0.12em] text-[#f1f0ea] mix-blend-difference sm:text-[19vw]"
+            className="group/name whitespace-nowrap text-[12vw] font-black uppercase tracking-[-0.11em] text-[#f1f0ea] mix-blend-difference sm:text-[10vw]"
           >
-            TOMMASO
+            {Array.from("TOMMASO").map((letter, i) => <motion.span key={i} className="inline-block cursor-default" whileHover={reduceMotion ? undefined : { y: -12, rotate: i % 2 ? 7 : -7, scale: 1.12 }} transition={{ type: "spring", stiffness: 360, damping: 14 }}>{letter}</motion.span>)}
           </motion.h1>
           <motion.h1
             initial={reduceMotion ? false : { opacity: 0, y: 90, x: 30 }}
             animate={hasEntered ? { opacity: 1, y: 0, x: 0 } : {}}
             transition={{ duration: 1.2, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="whitespace-nowrap text-[18vw] font-black uppercase tracking-[-0.105em] text-[#f1f0ea] mix-blend-difference sm:text-[17vw]"
+            className="group/name whitespace-nowrap text-[11vw] font-black uppercase tracking-[-0.11em] text-[#f1f0ea] mix-blend-difference sm:text-[9vw]"
           >
-            RUELLA<span className="text-[#8f8b82]">.</span>
+            {Array.from("RUELLA").map((letter, i) => <motion.span key={i} className="inline-block cursor-default" whileHover={reduceMotion ? undefined : { y: 10, rotate: i % 2 ? -6 : 6, scale: 1.1 }} transition={{ type: "spring", stiffness: 360, damping: 14 }}>{letter}</motion.span>)}<span className="text-[#8f8b82]">.</span>
           </motion.h1>
         </div>
 
@@ -178,20 +178,38 @@ export function ImmersiveHome() {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="relative max-h-[90svh] w-full max-w-4xl overflow-y-auto border border-white/20 bg-[#111] p-5 sm:p-8"
             >
-              <button onClick={closeProject} className="absolute right-4 top-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/60 hover:text-white" aria-label="Chiudi progetto">Close ×</button>
-              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/45">{activeProject.id} / {activeProject.category} / {activeProject.year}</p>
-              <h2 id="project-dialog-title" className="mt-5 max-w-[90%] text-5xl font-black uppercase leading-[0.88] tracking-[-0.08em] sm:text-7xl">{activeProject.title}</h2>
-              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/65">{activeProject.synopsis}</p>
-              <div className="mt-8 grid grid-cols-2 gap-5 border-t border-white/15 pt-5 sm:grid-cols-3">
-                <div><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">My role</p><p className="mt-2 text-xs uppercase">{activeProject.role}</p></div>
-                <div><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">Format</p><p className="mt-2 text-xs uppercase">{activeProject.typeLabel}</p></div>
-                <div><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">Duration</p><p className="mt-2 text-xs uppercase">{activeProject.duration || "—"}</p></div>
+              <button onClick={closeProject} className="absolute right-5 top-5 z-20 text-2xl leading-none text-white/65 transition-colors hover:text-white" aria-label="Chiudi progetto">×</button>
+              <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,.65fr)]">
+                <div className="min-w-0">
+                  {activeProject.primaryMedia.type === "video" && activeProject.primaryMedia.youtubeId ? (
+                    <div className="aspect-video w-full overflow-hidden bg-black">
+                      <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${activeProject.primaryMedia.youtubeId}?rel=0`} title={activeProject.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+                    </div>
+                  ) : activeProject.primaryMedia.localVideo ? (
+                    <video className="aspect-video w-full bg-black object-contain" src={activeProject.primaryMedia.localVideo} poster={activeProject.primaryMedia.poster} controls playsInline />
+                  ) : null}
+                  {!!activeProject.stills?.length && (
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {activeProject.stills.map((still) => (
+                        <figure key={still.id} className="group overflow-hidden bg-white/[0.03]">
+                          <img src={still.url} alt={still.caption || activeProject.title} loading="lazy" className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-col pt-1">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">{activeProject.category} / {activeProject.year}</p>
+                  <h2 id="project-dialog-title" className="mt-5 text-4xl font-black uppercase leading-[0.88] tracking-[-0.08em] sm:text-6xl">{activeProject.title}</h2>
+                  <p className="mt-6 text-sm leading-relaxed text-white/65">{activeProject.synopsis}</p>
+                  <div className="mt-8 space-y-4 border-t border-white/15 pt-5">
+                    <div><p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">My role</p><p className="mt-1 text-xs uppercase">{activeProject.role}</p></div>
+                    <div><p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">Format</p><p className="mt-1 text-xs uppercase">{activeProject.typeLabel}</p></div>
+                    <div><p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">Duration</p><p className="mt-1 text-xs uppercase">{activeProject.duration || "—"}</p></div>
+                  </div>
+                  {activeProject.links?.[0] && <a href={activeProject.links[0].url} target="_blank" rel="noreferrer" className="mt-8 self-start border-b border-white/60 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] hover:border-white">{activeProject.links[0].label} ↗</a>}
+                </div>
               </div>
-              {activeProject.links?.[0] && (
-                <a href={activeProject.links[0].url} target="_blank" rel="noreferrer" className="mt-8 inline-flex border-b border-white/60 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] hover:border-white">
-                  {activeProject.links[0].label} ↗
-                </a>
-              )}
             </motion.section>
           </motion.div>
         )}
