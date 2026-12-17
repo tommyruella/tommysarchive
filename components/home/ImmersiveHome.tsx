@@ -83,9 +83,6 @@ export function ImmersiveHome() {
           TOMMASO RUELLA<span className="text-[#aaa69d]">®</span>
         </Link>
         <div className="flex items-center gap-5 sm:gap-9">
-          <span className="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-white/45 sm:block">
-            Independent visual practice
-          </span>
           <Link href="/about" className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/65 transition-colors hover:text-white">
             About
           </Link>
@@ -97,11 +94,6 @@ export function ImmersiveHome() {
 
       <section className="relative isolate min-h-[100svh] overflow-hidden">
 
-
-        <div className="pointer-events-none absolute left-5 top-7 z-10 sm:left-8 sm:top-8">
-          <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/45">TR—001 / Visual archive</p>
-          <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">Torino, IT — 2026</p>
-        </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-[35%] z-[16] flex flex-col items-center leading-[0.69] sm:top-[31%]">
           <motion.h1
@@ -120,18 +112,6 @@ export function ImmersiveHome() {
           >
             RUELLA<span className="text-[#8f8b82]">.</span>
           </motion.h1>
-        </div>
-
-        <div className="pointer-events-none absolute bottom-7 left-5 z-20 max-w-[190px] sm:bottom-9 sm:left-8 sm:max-w-[230px]">
-          <p className="font-mono text-[9px] uppercase leading-[1.7] tracking-[0.15em] text-white/55">
-            Moving image / Photography / Design
-            <br />
-            A visual practice in progress
-          </p>
-        </div>
-        <div className="pointer-events-none absolute bottom-7 right-5 z-20 text-right sm:bottom-9 sm:right-8">
-          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">Selected fragments</p>
-          <p className="mt-1 font-mono text-[9px] tabular-nums text-white/30">01 — {String(collageProjects.length).padStart(2, "0")}</p>
         </div>
 
         <div className="absolute inset-0 z-10">
@@ -166,9 +146,6 @@ export function ImmersiveHome() {
                     className="h-full w-full object-cover opacity-[0.88] transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.12] group-hover:opacity-100"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-black/15 transition-colors duration-700 group-hover:bg-transparent" />
-                  <span className="pointer-events-none absolute bottom-3 left-3 font-mono text-[9px] uppercase tracking-[0.16em] text-white opacity-0 drop-shadow transition-opacity duration-300 group-hover:opacity-100 sm:bottom-4 sm:left-4">
-                    {String(index + 1).padStart(2, "0")} / {project.title}
-                  </span>
                 </div>
 
               </motion.button>
@@ -176,14 +153,6 @@ export function ImmersiveHome() {
           })}
         </div>
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0 }}
-          animate={hasEntered ? { opacity: 1 } : {}}
-          transition={{ delay: 1.25, duration: 0.8 }}
-          className="pointer-events-none absolute left-1/2 top-[83%] z-[22] -translate-x-1/2 -translate-y-1/2 sm:top-[87%]"
-        >
-          <span className="font-mono text-[8px] uppercase tracking-[0.25em] text-white/35">FILM · MOTION · IMAGE · FORM</span>
-        </motion.div>
       </section>
 
 
