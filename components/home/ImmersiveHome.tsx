@@ -36,11 +36,14 @@ export function ImmersiveHome() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requested = params.get("project");
-    if (requested) {
-      const match = WORKSTATION_PROJECTS.find(
-        (project) => project.slug === requested || project.id === requested
-      );
-      if (match) setActiveProjectId(match.id);
+    const match = requested
+      ? WORKSTATION_PROJECTS.find(
+          (project) => project.slug === requested || project.id === requested
+        )
+      : null;
+    if (match) setActiveProjectId(match.id);
+    if ((params.get("details") === "true" || params.get("details") === "1") && !match) {
+      setActiveProjectId(WORKSTATION_PROJECTS[0]?.id ?? null);
     }
     const frame = window.requestAnimationFrame(() => setHasEntered(true));
     return () => window.cancelAnimationFrame(frame);
