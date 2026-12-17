@@ -137,25 +137,25 @@ export function ImmersiveHome() {
         <div className="absolute inset-0 z-10">
           {collageProjects.map((project, index) => {
             const image = getProjectImage(project);
-            const isFeature = index === 0;
             return (
               <motion.button
                 key={project.id}
                 type="button"
                 onClick={() => openProject(project.id)}
                 aria-label={`Apri progetto ${project.title}`}
-                initial={reduceMotion ? false : { opacity: 0, scale: 0.82, rotate: (index % 2 ? 5 : -5) }}
-                animate={hasEntered ? { opacity: 1, scale: 1, rotate: index % 3 === 0 ? -2.5 : index % 3 === 1 ? 2 : -0.8, y: reduceMotion ? 0 : [0, index % 2 === 0 ? -7 : 6, index % 2 === 0 ? 4 : -4, 0] } : {}}
+                initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: index % 2 ? 36 : -36 }}
+                animate={hasEntered ? { opacity: 1, scale: 1, rotate: 0, x: reduceMotion ? 0 : [0, index % 2 === 0 ? -5 : 5, index % 2 === 0 ? 3 : -3, 0], y: reduceMotion ? 0 : [0, index % 2 === 0 ? -7 : 6, index % 2 === 0 ? 4 : -4, 0] } : {}}
                 whileHover={reduceMotion ? undefined : { scale: 1.055, rotate: 0, zIndex: 25 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{
                   opacity: { duration: 0.75, delay: 0.18 + index * 0.075 },
                   scale: { duration: 0.9, delay: 0.16 + index * 0.075, ease: [0.16, 1, 0.3, 1] },
-                  rotate: { duration: 0.9, delay: 0.16 + index * 0.075, ease: [0.16, 1, 0.3, 1] },
+                  rotate: { duration: 0.9, delay: 0.16 + index * 0.075 },
+                  x: reduceMotion ? { duration: 0.9 } : { duration: 8 + (index % 3) * 2, delay: 1.4 + index * 0.1, repeat: Infinity, ease: "easeInOut" },
                   y: reduceMotion ? { duration: 0.9, delay: 0.16 + index * 0.075 } : { duration: 7 + (index % 4) * 1.7, delay: 1.2 + index * 0.12, repeat: Infinity, ease: "easeInOut" },
                 }}
                 className={`collage-piece group absolute ${placements[index % placements.length]} cursor-pointer overflow-hidden text-left`}
-                style={{ zIndex: isFeature ? 12 : 5 + (index % 4) }}
+                style={{ zIndex: 5 + (index % 4) }}
               >
                 <div className="absolute inset-0 overflow-hidden">
                   <img
@@ -186,15 +186,7 @@ export function ImmersiveHome() {
         </motion.div>
       </section>
 
-      <footer className="relative z-20 flex flex-col gap-3 border-t border-white/15 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">A personal visual practice — 2023 / 2026</p>
-        <div className="flex items-center gap-5">
-          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35">No sound · Just images</span>
-          <Link href="/archive" className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#f1f0ea] underline decoration-white/35 underline-offset-4 hover:decoration-white">
-            Enter the archive ↗
-          </Link>
-        </div>
-      </footer>
+
 
       <AnimatePresence>
         {activeProject && (
