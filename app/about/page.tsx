@@ -143,7 +143,37 @@ export default function AboutPage() {
             </div>
           </motion.section>
 
-          {/* 3. Strumenti e Lingue */}
+          {/* 3. Esperienze */}
+          <motion.section
+            initial="hidden"
+            animate="visible"
+            custom={0.09}
+            variants={fadeUp}
+            aria-label="Esperienze"
+            className="pt-5 sm:pt-6 border-t border-white/[0.07] grid grid-cols-1 sm:grid-cols-[1fr_180px] gap-6 sm:gap-10 items-start"
+          >
+            <div className="space-y-2">
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                Esperienze
+              </h2>
+
+              <div className="space-y-3">
+                <div className="space-y-0.5">
+                  <div className="font-mono text-[11px] text-zinc-400 tracking-wider uppercase">
+                    ott-nov
+                  </div>
+                  <div className="font-sans text-sm sm:text-[15px] font-semibold text-zinc-100 uppercase">
+                    Robin Studio
+                  </div>
+                  <div className="font-sans text-xs sm:text-[13px] text-zinc-400">
+                    Tirocinio Curricolare - Montaggio Video
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.section>
+
+          {/* 4. Strumenti e Lingue */}
           <motion.section
             initial="hidden"
             animate="visible"
@@ -186,7 +216,7 @@ export default function AboutPage() {
             </div>
           </motion.section>
 
-          {/* 4. Contatti */}
+          {/* 5. Contatti */}
           <motion.section
             initial="hidden"
             animate="visible"

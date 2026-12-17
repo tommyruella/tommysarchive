@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { WorkstationProject } from "@/types/project";
-import { Play, Pause, Info, Film, Image as ImageIcon } from "lucide-react";
-import { getProjectEditorial, getClipTheme } from "@/lib/projectUtils";
+import { Play, Pause, Film, Image as ImageIcon } from "lucide-react";
+import { getProjectEditorial } from "@/lib/projectUtils";
 import { RecentPhotosViewer } from "./RecentPhotosViewer";
 import { getOptimizedImageUrl } from "@/lib/mediaOptimizer";
 
@@ -71,8 +71,7 @@ export function MainProjectViewer({
   const totalAssets = project.stills.length + 1;
   const hasMultipleAssets = totalAssets > 1;
 
-  const editorial = getProjectEditorial(project);
-  const theme = getClipTheme(project.clipColor);
+const editorial = getProjectEditorial(project);
   const cleanPoster = getCleanPoster(project.primaryMedia.poster, project.primaryMedia.youtubeId);
   const activeStillUrl = selectedStill?.url || cleanPoster;
   const [loadedDisplayUrl, setLoadedDisplayUrl] = useState<string | null>(cleanPoster);
@@ -272,7 +271,7 @@ export function MainProjectViewer({
       {/* 1. CINEMA MONITOR VIEWPORT (Hero Level 1) */}
       <div
         ref={stageRef}
-        className="relative flex-1 w-full min-h-0 flex items-center justify-center p-1 sm:p-2"
+        className="relative flex-1 w-full min-h-0 flex items-center justify-center gap-3 p-1 sm:p-2"
       >
         {/* Fixed Sizing Wrapper & Relative Anchor for Side Feed Column */}
         <div
@@ -405,51 +404,54 @@ export function MainProjectViewer({
               </div>
             )}
           </div>
-
-          {/* Desktop Media Assets Selector Column (Hidden on mobile, preserved on desktop) */}
-          {hasMultipleAssets && (
-            <div
-              className="hidden sm:flex absolute left-[calc(100%+1rem)] top-1/2 -translate-y-1/2 flex-col items-center gap-1.5 py-1 max-h-full overflow-y-auto custom-workstation-scrollbar z-10 pointer-events-auto"
-              role="tablist"
-              aria-label="Selezione Feed Progetto"
-            >
-              <button
-                onClick={() => onSelectMedia?.(0)}
-                className={`py-0.5 px-1 text-[11px] font-mono ${
-                  isVideoProject ? "tracking-wider" : "tabular-nums"
-                } transition-colors duration-150 cursor-pointer text-center bg-transparent focus-visible:outline-none ${
-                  activeMediaIndex === 0
-                    ? "text-white font-bold"
-                    : "text-zinc-600 hover:text-zinc-300"
-                }`}
-                title={isVideoProject ? "Master Video Feed" : "01"}
-              >
-                {isVideoProject ? "VIDEO" : "01"}
-              </button>
-              {project.stills.map((_, idx) => {
-                const mediaIndex = idx + 1;
-                const isActive = activeMediaIndex === mediaIndex;
-                const label = isVideoProject
-                  ? String(mediaIndex).padStart(2, "0")
-                  : String(mediaIndex + 1).padStart(2, "0");
-                return (
-                  <button
-                    key={idx}
-                    onClick={() => onSelectMedia?.(mediaIndex)}
-                    className={`py-0.5 px-1 text-[11px] font-mono tabular-nums transition-colors duration-150 cursor-pointer text-center bg-transparent focus-visible:outline-none ${
-                      isActive
-                        ? "text-white font-bold"
-                        : "text-zinc-600 hover:text-zinc-300"
-                    }`}
-                    title={`Still ${label}`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
+
+        {/* Desktop Media Assets Selector Column (Hidden on mobile, preserved on desktop) */}
+        {hasMultipleAssets && (
+          <div
+            className="hidden sm:flex flex-col items-center gap-1.5 py-1 overflow-y-auto custom-workstation-scrollbar z-10 pointer-events-auto flex-shrink-0"
+            role="tablist"
+            aria-label="Selezione Feed Progetto"
+            style={{
+              maxHeight: boxDimensions ? `${boxDimensions.height}px` : undefined,
+            }}
+          >
+            <button
+              onClick={() => onSelectMedia?.(0)}
+              className={`py-0.5 px-1 text-[11px] font-mono ${
+                isVideoProject ? "tracking-wider" : "tabular-nums"
+              } transition-colors duration-150 cursor-pointer text-center bg-transparent focus-visible:outline-none ${
+                activeMediaIndex === 0
+                  ? "text-white font-bold"
+                  : "text-zinc-600 hover:text-zinc-300"
+              }`}
+              title={isVideoProject ? "Master Video Feed" : "01"}
+            >
+              {isVideoProject ? "VIDEO" : "01"}
+            </button>
+            {project.stills.map((_, idx) => {
+              const mediaIndex = idx + 1;
+              const isActive = activeMediaIndex === mediaIndex;
+              const label = isVideoProject
+                ? String(mediaIndex).padStart(2, "0")
+                : String(mediaIndex + 1).padStart(2, "0");
+              return (
+                <button
+                  key={idx}
+                  onClick={() => onSelectMedia?.(mediaIndex)}
+                  className={`py-0.5 px-1 text-[11px] font-mono tabular-nums transition-colors duration-150 cursor-pointer text-center bg-transparent focus-visible:outline-none ${
+                    isActive
+                      ? "text-white font-bold"
+                      : "text-zinc-600 hover:text-zinc-300"
+                  }`}
+                  title={`Still ${label}`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Mobile Media Selector Bar: Dedicated non-clipped flow row (Hidden on Desktop) */}
@@ -501,42 +503,16 @@ export function MainProjectViewer({
 
       {/* 2. CINEMATIC EDITORIAL CAPTION BLOCK */}
       <div
-        style={{ maxWidth: boxDimensions ? `${boxDimensions.width}px` : "72rem" }}
-        className="w-full mx-auto px-1 sm:px-2 pt-2 sm:pt-4 pb-1 sm:pb-2 flex flex-col justify-between gap-1.5 sm:gap-3 min-h-0 sm:min-h-[110px] flex-shrink-0"
+        className="w-full px-0 sm:px-2 pt-12 sm:pt-24 pb-1 sm:pb-2 flex flex-col gap-1.5 sm:gap-3 min-h-0 sm:min-h-[110px] flex-shrink-0 items-start"
       >
-        {/* Row 1: Huge Editorial Title (Left) + Distinct Category (Right) */}
-        <div className="flex items-baseline justify-between gap-2 sm:gap-4 min-w-0">
-          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-none truncate">
+        {/* Row 1: Huge Editorial Title (Left) */}
+        <div className="flex items-baseline gap-2 sm:gap-4 min-w-0 w-full">
+          <h1
+            onClick={onOpenDetails}
+            className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-none truncate cursor-pointer hover:text-zinc-300 transition-colors"
+          >
             {editorial.title}
           </h1>
-          <span
-            className={`font-mono text-[11px] sm:text-sm md:text-base ${theme.textAccent} font-bold tracking-widest uppercase flex-shrink-0 text-right`}
-            style={{ color: theme.colorHex }}
-          >
-            {editorial.category}
-          </span>
-        </div>
-
-        {/* Row 2: Minimal Year & Nature Meta (Left) + Technical INFO ⓘ Exit Link (Right - Icon only on mobile) */}
-        <div className="flex items-center justify-between gap-4 pt-1 sm:pt-1.5 border-t border-white/[0.06]">
-          <div className="font-mono text-[10px] sm:text-xs text-zinc-500 tracking-wider uppercase truncate">
-            {editorial.meta}
-          </div>
-
-          <button
-            onClick={onOpenDetails}
-            className="inline-flex items-center gap-1.5 p-1 -mr-1 sm:p-0 sm:mr-0 font-mono text-[11px] sm:text-xs text-zinc-400 hover:text-white tracking-widest uppercase transition-colors duration-150 cursor-pointer focus-visible:outline-none group flex-shrink-0"
-            aria-label={`Apri scheda e crediti di ${editorial.title}`}
-            title="Dettagli e Crediti"
-          >
-            <span className="hidden sm:inline group-hover:underline underline-offset-4 decoration-white/40">
-              INFO
-            </span>
-            <Info
-              className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-zinc-400 group-hover:text-white transition-colors stroke-[1.75]"
-              aria-hidden="true"
-            />
-          </button>
         </div>
       </div>
     </div>
