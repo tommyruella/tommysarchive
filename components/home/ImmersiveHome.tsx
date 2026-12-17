@@ -142,14 +142,14 @@ export function ImmersiveHome() {
                 onClick={() => openProject(project.id)}
                 aria-label={`Apri progetto ${project.title}`}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.82, rotate: (index % 2 ? 5 : -5) }}
-                animate={hasEntered ? { opacity: 1, scale: 1, rotate: index % 3 === 0 ? -2.5 : index % 3 === 1 ? 2 : -0.8, y: 0 } : {}}
+                animate={hasEntered ? { opacity: 1, scale: 1, rotate: index % 3 === 0 ? -2.5 : index % 3 === 1 ? 2 : -0.8, y: reduceMotion ? 0 : [0, index % 2 === 0 ? -7 : 6, index % 2 === 0 ? 4 : -4, 0] } : {}}
                 whileHover={reduceMotion ? undefined : { scale: 1.055, rotate: 0, zIndex: 25 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{
                   opacity: { duration: 0.75, delay: 0.18 + index * 0.075 },
                   scale: { duration: 0.9, delay: 0.16 + index * 0.075, ease: [0.16, 1, 0.3, 1] },
                   rotate: { duration: 0.9, delay: 0.16 + index * 0.075, ease: [0.16, 1, 0.3, 1] },
-                  y: { duration: 0.9, delay: 0.16 + index * 0.075 },
+                  y: reduceMotion ? { duration: 0.9, delay: 0.16 + index * 0.075 } : { duration: 7 + (index % 4) * 1.7, delay: 1.2 + index * 0.12, repeat: Infinity, ease: "easeInOut" },
                 }}
                 className={`collage-piece group absolute ${placements[index % placements.length]} cursor-pointer border border-white/20 bg-[#171717] p-[3px] text-left shadow-[0_18px_55px_rgba(0,0,0,.5)] sm:p-1`}
                 style={{ zIndex: isFeature ? 12 : 5 + (index % 4) }}
